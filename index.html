@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Angaar — Artisanal Chaap & Tandoor | Digital Menu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle Ambient Ember Backdrop -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="grain"></div>
+  </div>
+
+  <!-- 1. Opening Splash Screen -->
+  <div id="splash" class="splash" role="dialog" aria-label="Welcome to Angaar">
+    <div class="splash-inner">
+      <div class="splash-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="52" height="52" fill="none">
+          <path d="M32 6C32 6 44 19.5 44 33C44 41.2 38.6 48 32 48C25.4 48 20 41.2 20 33C20 27.2 23.1 21.8 25.5 18.8C25.8 23.2 28.4 25.6 28.4 25.6C28.4 25.6 29.8 14.5 32 6Z" stroke="url(#ember)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M32 28C32 28 37 33.2 37 38.5C37 42.1 34.8 45 32 45C29.2 45 27 42.1 27 38.5C27 34.8 32 28 32 28Z" fill="url(#emberFill)"/>
+          <line x1="21" y1="54" x2="43" y2="54" stroke="#f59e0b" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="ember" x1="20" y1="6" x2="44" y2="48" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#fbbf24"/>
+              <stop offset="1" stop-color="#ea580c"/>
+            </linearGradient>
+            <linearGradient id="emberFill" x1="27" y1="28" x2="37" y2="45" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#f59e0b" stop-opacity="0.85"/>
+              <stop offset="1" stop-color="#c2410c" stop-opacity="0.65"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <p class="splash-eyebrow">Charcoal &bull; Spice &bull; Heritage</p>
+      <h1 class="splash-title">ANGAAR</h1>
+      <p class="splash-subtitle">Artisanal Chaap &amp; Tandoor</p>
+    </div>
+    <button id="skipSplash" class="skip-btn" type="button">Skip &rarr;</button>
+  </div>
+
+  <!-- 2. Main Digital Menu App -->
+  <div id="app" class="app hidden">
+    <!-- Sticky Frosted Top Header -->
+    <header class="topbar">
+      <div class="brand-row">
+        <div class="brand">
+          <div class="brand-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+              <path d="M12 2C12 2 18 8.5 18 14.5C18 18.6 15.3 22 12 22C8.7 22 6 18.6 6 14.5C6 11.7 7.6 9.1 8.8 7.6C9 9.7 10.3 10.9 10.3 10.9C10.3 10.9 10.9 5.9 12 2Z" stroke="#fb923c" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M12 12.5C12 12.5 14.5 15 14.5 17.5C14.5 19.2 13.4 20.5 12 20.5C10.6 20.5 9.5 19.2 9.5 17.5C9.5 15.6 12 12.5 12 12.5Z" fill="#f59e0b" fill-opacity="0.75"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-name">ANGAAR</div>
+            <div class="brand-tag">Artisanal Chaap &amp; Tandoor</div>
+          </div>
+        </div>
+        <span class="menu-pill">Digital Menu</span>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7"/>
+          <line x1="16.5" y1="16.5" x2="21" y2="21"/>
+        </svg>
+        <input id="searchInput" type="search" placeholder="Search chaap, gravy, platters, drinks..." autocomplete="off" />
+        <button id="clearSearch" class="clear-btn hidden" type="button" aria-label="Clear search">&times;</button>
+      </div>
+
+      <!-- Quick Dietary / Spice Filter Chips -->
+      <div class="filter-strip" id="filterStrip">
+        <button class="filter-chip active" data-filter="all" type="button">All</button>
+        <button class="filter-chip" data-filter="signature" type="button">Chef's Pick</button>
+        <button class="filter-chip" data-filter="veg" type="button">
+          <span class="diet-dot veg"></span> Pure Veg
+        </button>
+        <button class="filter-chip" data-filter="mild" type="button">Mild &amp; Creamy</button>
+        <button class="filter-chip" data-filter="spicy" type="button">Fiery</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- Chef's Signature Carousel -->
+      <section id="featuredSection" class="featured-section">
+        <div class="section-head">
+          <h2>Chef's Signatures</h2>
+          <span class="section-meta">Tap any dish to explore</span>
+        </div>
+        <div id="featuredCarousel" class="featured-carousel"></div>
+      </section>
+
+      <!-- Horizontally Scrollable Categories -->
+      <nav class="categories-wrap" aria-label="Menu categories">
+        <div id="categoryTabs" class="category-tabs"></div>
+      </nav>
+
+      <!-- Active Category Header -->
+      <div class="list-head">
+        <h2 id="activeCategoryTitle">All Dishes</h2>
+        <span id="dishCount" class="section-meta">0 items</span>
+      </div>
+
+      <!-- Dishes Grid -->
+      <section id="menuGrid" class="menu-grid"></section>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="empty-state hidden">
+        <p class="empty-title">No dishes match your filter</p>
+        <p class="empty-sub">Try clearing your search or switching back to All.</p>
+        <button id="resetFiltersBtn" class="reset-btn" type="button">Reset Filters</button>
+      </div>
+
+      <footer class="menu-footer">
+        <p>All prices are in Indian Rupees (&#8377;) &bull; Exclusive of GST</p>
+        <p class="footer-note">Please inform your server of any allergies before dining.</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- 3. Interactive Dish Detail Bottom Sheet -->
+  <div id="modalBackdrop" class="modal-backdrop hidden" aria-hidden="true">
+    <div id="dishSheet" class="dish-sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet-handle-wrap" id="sheetHandle">
+        <div class="sheet-handle"></div>
+      </div>
+      <button id="closeSheet" class="sheet-close" type="button" aria-label="Close dish details">&times;</button>
+
+      <div class="sheet-scroll">
+        <div class="sheet-hero">
+          <img id="sheetImage" src="" alt="" />
+          <div class="sheet-hero-overlay"></div>
+          <div class="sheet-badges">
+            <span id="sheetDiet" class="diet-pill"></span>
+            <span id="sheetTag" class="tag-pill hidden"></span>
+          </div>
+        </div>
+
+        <div class="sheet-body">
+          <div class="sheet-title-row">
+            <div>
+              <p id="sheetCategory" class="sheet-cat"></p>
+              <h3 id="sheetTitle" class="sheet-title"></h3>
+            </div>
+            <div class="sheet-price-box">
+              <span class="price-label">Price</span>
+              <span id="sheetPrice" class="sheet-price"></span>
+            </div>
+          </div>
+
+          <p id="sheetDesc" class="sheet-desc"></p>
+
+          <!-- Portion Selector (Display Only — Updates Price) -->
+          <div id="portionBlock" class="detail-block">
+            <div class="block-label">Select Portion</div>
+            <div id="portionToggle" class="portion-toggle"></div>
+          </div>
+
+          <!-- Key Highlights -->
+          <div class="meta-grid">
+            <div class="meta-card">
+              <span class="meta-label">Spice Level</span>
+              <div id="sheetSpice" class="spice-meter"></div>
+            </div>
+            <div class="meta-card">
+              <span class="meta-label">Cooking Style</span>
+              <span id="sheetStyle" class="meta-value"></span>
+            </div>
+            <div class="meta-card">
+              <span class="meta-label">Serving Note</span>
+              <span id="sheetServe" class="meta-value"></span>
+            </div>
+          </div>
+
+          <!-- Ingredients -->
+          <div class="detail-block">
+            <div class="block-label">Key Ingredients</div>
+            <div id="sheetIngredients" class="chip-list"></div>
+          </div>
+
+          <!-- Allergens -->
+          <div class="detail-block">
+            <div class="block-label">Allergen Info</div>
+            <p id="sheetAllergens" class="allergen-note"></p>
+          </div>
+
+          <!-- Interactive Pairings -->
+          <div id="pairingBlock" class="detail-block">
+            <div class="block-label">Best Paired With</div>
+            <div id="sheetPairings" class="pairings-row"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
